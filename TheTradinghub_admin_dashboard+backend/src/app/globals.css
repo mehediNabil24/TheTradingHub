@@ -1,0 +1,285 @@
+@import url('https://fonts.cdnfonts.com/css/termina-test');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #fff;
+    --foreground: #86a0b0;
+  }
+}
+
+.my-container {
+  max-width: 1500px;
+  padding-left: 10px;
+  padding-right: 10px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+body {
+  font-family: "Termina Test", sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+
+.font-terminal{
+  font-family: "Termina Test", sans-serif;
+}
+
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* HTML: <div class="loader"></div> */
+.loader {
+  width: fit-content;
+  font-weight: bold;
+  font-family: monospace;
+  font-size: 30px;
+  background: linear-gradient(90deg, #000 50%, #0000 0) right/200% 100%;
+  animation: l21 2s infinite linear;
+}
+.loader::before {
+  content: "Loading...";
+  color: #0000;
+  padding: 0 5px;
+  background: inherit;
+  background-image: linear-gradient(90deg, #fff 50%, #000 0);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@keyframes l21 {
+  100% {
+    background-position: left;
+  }
+}
+
+
+/* globals.css or a module css file */
+.custom-sidebar .ant-menu-item {
+  color: white !important;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Active menu item */
+.custom-sidebar .ant-menu-item-selected {
+  background-color: #89A8B0 !important; /* selected bg */
+  color: white !important; /* selected text */
+  font-weight: 600;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Global Ant Design Table header style */
+.ant-table-thead > tr > th {
+  background-color: #eccb8e !important; /* yellow background */
+  color: #000000 !important; /* optional: black text */
+  font-weight: 600; /* optional: bold text */
+  transition: background-color 0.3s ease, color 0.3s ease; /* optional: smooth transition */
+}
+
+.ant-pagination-item {
+  background-color: #eccb8e !important; /* yellow background */
+  border-color: #FFD700 !important; /* yellow border */
+  color: #eccb8e !important; /* black text */
+  transition: all 0.3s ease;
+}
+
+
+.App {
+  font-family: sans-serif;
+  text-align: center;
+}
+
+
+/* Hide only the banner frame, preserve functionality */
+.goog-te-banner-frame {
+    display: none !important;
+}
+ 
+/* Keep the body positioning normal */
+body {
+    top: 0px !important;
+}
+ 
+/* Hide the visual bar but keep the underlying elements */
+.skiptranslate iframe {
+    visibility: hidden !important;
+    height: 0 !important;
+    border: none !important;
+}
+ 
+/* Preserve the container but make it invisible */
+.skiptranslate {
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* Hide the Google Translate tooltip that shows on text selection */
+#goog-gt-tt,
+.goog-tooltip,
+.goog-tooltip:hover {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* Hide the Google Translate frame elements */
+.goog-te-balloon-frame,
+.goog-te-banner-frame,
+.goog-te-menu-frame,
+.goog-te-spinner-pos {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Hide the 'Rate this translation' popup */
+.VIpgJd-ZVi9od-l4eHX-hSRGPd {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Prevent layout shift from banner */
+body {
+  top: 0 !important;
+}
+
+.notranslate {
+  translate: no;
+}
+
+
+
+@media (max-width: 1024px) { /* tablet and mobile */
+  .translate-responsive {
+    width: 100% !important;
+    text-align: center; /* centers the text */
+  }
+
+  /* optional: center the inner flex content if needed */
+  .translate-responsive > div {
+    justify-content: center !important;
+  }
+}
+
+
+/* Dashboard Content Area */
+.content-area {
+  min-height: calc(100vh - 64px); /* full height minus header */
+  padding: 24px; /* matches Tailwind p-6 */
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Light mode variables (default) */
+:root {
+  --background-color: #f3f4f6; /* light gray */
+  --text-color: #171717;       /* dark text */
+}
+
+/* Dark mode variables */
+.dark {
+  --background-color: #1f2937; /* dark gray */
+  --text-color: #ffffff;       /* white text */
+}
+
+
+/* Dark mode for Ant Design Table */
+.dark-table .ant-table {
+  background-color: #1f2937 !important; /* table background */
+  color: #fff !important;               /* text color */
+}
+
+.dark-table .ant-table-thead > tr > th {
+  background-color: #111827 !important; /* header background */
+  color: #fff !important;               /* header text */
+}
+
+.dark-table .ant-table-tbody > tr > td {
+  background-color: #1f2937 !important; /* row background */
+  color: #fff !important;               /* row text */
+}
+
+.dark-table .ant-table-tbody > tr:hover > td {
+  background-color: #374151 !important; /* hover effect */
+}
+
+.dark-table .ant-pagination {
+  background-color: #1f2937 !important;
+  color: white !important;
+}
+
+.pagination-table .ant-pagination li a {
+  color: black !important; /* all page numbers & arrows */
+}
+
+.pagination-table .ant-pagination-item-active a {
+  color: red !important; /* active page number */
+}
+
+
+/* Sidebar menu text and icons */
+.custom-sidebar .ant-menu-item {
+  color: white !important; /* menu text */
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Active menu item */
+.custom-sidebar .ant-menu-item-selected {
+  background-color: #89A8B0 !important; /* selected background */
+  color: white !important;              /* selected text */
+  font-weight: 600;
+}
+
+/* All icons in menu items (main icon and arrow) */
+.custom-sidebar .ant-menu-item .anticon,
+.custom-sidebar .ant-menu-submenu-arrow {
+  color: white !important; /* main icon + dropdown arrow */
+  transition: color 0.3s ease;
+}
+
+/* Optional: Hover effect */
+.custom-sidebar .ant-menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: white !important;
+}
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,239 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-1.1.x"]
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum UserRole {
+  SUPERADMIN
+  ADMIN
+}
+
+model User {
+  id               String     @id @default(auto()) @map("_id") @db.ObjectId
+  email            String     @unique
+  password         String
+  resetToken       String?
+  resetTokenExpire DateTime?
+  role             UserRole   @default(ADMIN)
+  status           UserStatus @default(ACTIVE)
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  @@map("users")
+}
+
+model Product {
+  id             String  @id @default(auto()) @map("_id") @db.ObjectId
+  orderingIndex  Float   @default(0)
+  date           String
+  name           String
+  monthlyAvg     Float?
+  dailyAvg       Float?
+  equityStopLoss Float?
+  avgTradeLength String?
+  description    String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("products")
+}
+
+model Pricing {
+  id                 String   @id @default(auto()) @map("_id") @db.ObjectId
+  orderingIndex      Float    @default(0)
+  equityRange        String
+  productType        String
+  subscription       String
+  basePrice          String
+  additionalLicenses String
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@map("pricings")
+}
+
+model SubscriptionRule {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  orderingIndex Float    @default(0)
+  rule          String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("subscription_rules")
+}
+
+model Testimonial {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  clientName  String
+  designation String
+  company     String
+  imageUrl    String?  @default("")
+  review      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("testimonials")
+}
+
+model FAQ {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  orderingIndex Float    @default(0)
+  question      String
+  answer        String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("faqs")
+}
+
+model Setting {
+  id                String   @id @default(auto()) @map("_id") @db.ObjectId
+  settingId         String   @unique @default("SINGLE_SETTINGS_RECORD")
+  privacyPolicy     String   @default("")
+  termsAndCondition String   @default("")
+  socialLinks       Json?
+  investorLogin     String   @default("") // camelCase in Zod
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@map("settings")
+}
+
+model Contact {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String?
+  email     String?
+  phone     String?
+  message   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AccountHolderManagement {
+  id               String    @id @default(auto()) @map("_id") @db.ObjectId
+  orderingIndex    Float     @default(0)
+  imageURL         String?
+  email            String    @unique
+  name             String?
+  resetToken       String?
+  resetTokenExpire DateTime?
+  numberOfBox      Float     @default(1)
+  refCustomerId    String?
+  password         String
+  role             String    @default("USER")
+  refUserUniquId   String    @unique
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+}
+
+model notification {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  senderEmail String   @unique
+  message     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum FeildType {
+  REQUEST_TYPE
+  BROKER
+  EA
+  SERVER
+}
+
+model DrowpDown {
+  id         String    @id @default(auto()) @map("_id") @db.ObjectId
+  userId     String?
+  orderIndex Float
+  fildType   FeildType
+  fieldValue String
+  isShow     Boolean   @default(true)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model AccountConnectionList {
+  id              String  @id @default(auto()) @map("_id") @db.ObjectId
+  userEmail       String  @unique
+  requestType     String?
+  customerName    String?
+  numberOfBox     Float   @default(1)
+  server          String?
+  brokder         String?
+  accountNumber   String?
+  ea              String?
+  comments        String?
+  accountPassword String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ContactForCustomer {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  firstName String?
+  lastName  String?
+  email     String?
+  phone     String?
+  subject   String[]
+  message   String?
+  fileUrl   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model EmailAuth {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  email     String   @unique
+  password  String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model HomeTextEdite {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  sectionType String   @unique
+  title       String?
+  content     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ChoseList {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String   
+  description String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model EmailTemplateTextChange {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String?
+  content     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model MainContactFromTemplate {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String?
+  content     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+

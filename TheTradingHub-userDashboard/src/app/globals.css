@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+  
+    --foreground: #e5e5e5;
+  }
+}
+
+.custom-sidebar .ant-menu-item,
+.custom-sidebar .ant-menu-submenu-title {
+  
+  color: white !important;
+   font-size: 14px !important;   /* 👈 change this value as you like */
+  font-weight: 500; 
+}
+
+.custom-sidebar .ant-menu-item-selected {
+ background: linear-gradient(to right, #5687e1, #a05beb) !important;
+  color: #ffffff !important;
+}
+
+html, body, * {
+  font-family: "Poppins", sans-serif !important;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  
+  color: var(--foreground);
+}
+
+/* Remove number arrows */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Loader */
+.loader {
+  width: fit-content;
+  font-weight: bold;
+  font-family: monospace;
+  font-size: 30px;
+  background: linear-gradient(90deg, #000 50%, #0000 0) right/200% 100%;
+  animation: l21 2s infinite linear;
+}
+.loader::before {
+  content: "Loading...";
+  color: #0000;
+  padding: 0 5px;
+  background: inherit;
+  background-image: linear-gradient(90deg, #fff 50%, #000 0);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+
+
+
+
+@keyframes l21 {
+  100% {
+    background-position: left;
+  }
+}
+
+/* Modal content */
+.ant-modal-content {
+  background-color: #1d1d29 !important;
+  color: white !important;
+  border-radius: 12px; /* optional rounded corners */
+}
+
+/* Modal header */
+.ant-modal-header {
+  background-color: #1d1d29 !important;
+  color: white !important;
+  border-bottom: 1px solid #333; /* optional separator */
+}
+
+/* Modal title */
+.ant-modal-title {
+  color: white !important;
+}
+
+/* Modal body */
+.ant-modal-body {
+  background-color: #1d1d29 !important;
+  color: white !important;
+}
+
+/* Modal footer */
+.ant-modal-footer {
+  background-color: #1d1d29 !important;
+  border-top: 1px solid #333; /* optional separator */
+}
+
+/* Buttons */
+.ant-btn {
+  background-color: #2c2c3a !important; /* dark button bg */
+  color: white !important; /* text color */
+  border: none !important;
+}
+
+.ant-btn:hover, 
+.ant-btn:focus {
+  background-color: #3a3a4a !important; /* hover/focus color */
+  color: white !important;
+}
+
+/* Primary buttons */
+.ant-btn-primary {
+  background-color: #5f3a89 !important;
+  color: white !important;
+  border: none !important;
+}
+
+.ant-btn-primary:hover,
+.ant-btn-primary:focus {
+  background-color: #7b4fb3 !important;
+  color: white !important;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+  background-color: transparent !important;
+  -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+  box-shadow: 0 0 0px 1000px transparent inset !important;
+  transition: background-color 9999s ease-in-out 0s !important;
+}
+
+
+
+/* 
+.ant-layout-sider {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.12) 100%
+  ) !important;
+  font-weight: 500 !important;
+  color: white !important;
+} */
